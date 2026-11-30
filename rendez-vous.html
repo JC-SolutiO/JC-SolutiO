@@ -25,7 +25,7 @@
             padding: 0;
         }
 
-        h1, h2, h3, .titre-site, .encadre-courriel, .encadre-annulation, .btn-copier, footer {
+        h1, h2, h3, .titre-site, .encadre-courriel, .encadre-annulation, footer {
             font-family: var(--fonte-originale);
         }
 
@@ -137,162 +137,14 @@
             margin-bottom: 25px;
         }
 
-        /* Zone du formulaire à copier-coller */
-        .actions-formulaire {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .btn-copier {
-            background-color: var(--bleu-principal);
-            color: #ffffff;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-
-        .btn-copier:hover {
-            background-color: #13364b;
-        }
-
-        .confirmation-copie {
-            font-family: var(--fonte-originale);
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: #198754;
-            display: none;
-        }
-
-        .zone-formulaire {
-            font-family: var(--fonte-times);
-            font-size: 1.05rem;
-            line-height: 1.6;
+        /* Zone d'intégration du calendrier Cal.com */
+        .zone-cal-embed {
             background-color: #f8fafc;
-            border: 2px dashed var(--bleu-principal);
+            border: 2px solid var(--bleu-principal);
             border-radius: 8px;
-            padding: 25px 30px;
-            margin: 10px 0 30px 0;
-        }
-
-        .zone-formulaire p {
-            margin: 14px 0;
-        }
-
-        .titre-formulaire {
-            font-weight: bold;
-            font-size: 1.2rem;
-            color: var(--bleu-principal);
-            border-bottom: 1px solid #cbd5e1;
-            padding-bottom: 6px;
-            margin-bottom: 16px;
-        }
-
-        .fin-formulaire {
-            font-weight: bold;
-            font-size: 1.1rem;
-            color: var(--bleu-principal);
-            border-top: 1px solid #cbd5e1;
-            padding-top: 10px;
-            margin-top: 20px;
-        }
-
-        .champ-texte, .champ-select {
-            font-family: var(--fonte-times);
-            font-size: 1.02rem;
-            width: 100%;
-            max-width: 480px;
-            padding: 7px 10px;
-            margin-top: 6px;
-            border: 1px solid #94a3b8;
-            border-radius: 4px;
-            background-color: #ffffff;
-            color: var(--texte-sombre);
-            box-sizing: border-box;
-        }
-
-        .champ-texte:focus, .champ-select:focus {
-            outline: none;
-            border-color: var(--bleu-principal);
-            box-shadow: 0 0 0 2px rgba(27, 73, 101, 0.15);
-        }
-
-        .champ-verrouille {
-            background-color: #e9ecef;
-            color: #212529;
-            font-weight: bold;
-            cursor: not-allowed;
-            border-color: #cbd5e1;
-        }
-
-        .champ-verrouille:focus {
-            outline: none;
-            border-color: #cbd5e1;
-            box-shadow: none;
-        }
-
-        .grille-rdv {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-top: 10px;
-        }
-
-        .bloc-selecteur {
-            flex: 1 1 210px;
-        }
-
-        .avertissement-jour {
-            font-family: var(--fonte-originale);
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: #ffffff;
-            background-color: var(--rouge-accent);
-            padding: 8px 12px;
-            border-radius: 5px;
-            margin-top: 12px;
-            display: none;
-        }
-
-        .liste-choix {
-            list-style-type: none;
-            padding-left: 10px;
-            margin: 8px 0 14px 0;
-        }
-
-        .liste-choix li {
-            margin-bottom: 8px;
-        }
-
-        .liste-choix label {
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .liste-choix input[type="checkbox"],
-        .liste-choix input[type="radio"] {
-            width: 17px;
-            height: 17px;
-            cursor: pointer;
-            accent-color: var(--bleu-principal);
-        }
-
-        .liste-horaire {
-            padding-left: 24px;
-            margin: 8px 0 14px 0;
-        }
-
-        .liste-horaire li {
-            margin-bottom: 6px;
+            padding: 16px;
+            margin: 15px 0 30px 0;
+            min-height: 680px;
         }
 
         .encadre-courriel {
@@ -377,8 +229,9 @@
             .logo-image {
                 max-width: 190px;
             }
-            .zone-formulaire {
-                padding: 18px 16px;
+            .zone-cal-embed {
+                padding: 10px;
+                min-height: 600px;
             }
         }
     </style>
@@ -413,75 +266,31 @@
         <h1>Pour prendre un rendez-vous</h1>
 
         <p class="intro-rdv">
-            Pour prendre un rendez-vous, veuillez compléter le formulaire suivant directement sur cette page, puis faire un copier-coller de la section <strong>Formulaire</strong> (<em>Copy and Paste</em>) dans le courriel que vous devez m’envoyer pour la prise de rendez-vous.
+            Sélectionnez une date et une plage horaire disponibles directement dans le calendrier ci-dessous afin de planifier votre rendez-vous.
         </p>
 
-        <div class="actions-formulaire">
-            <button type="button" class="btn-copier" onclick="copierFormulaire()">📋 Copier le formulaire dans le presse-papiers</button>
-            <span id="msg-copie" class="confirmation-copie">✓ Formulaire copié avec vos réponses ! Il ne vous reste plus qu'à le coller dans votre courriel.</span>
-        </div>
+        <div class="zone-cal-embed">
+            <!-- Cal inline embed code begins -->
+            <div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-30min"></div>
+            <script type="text/javascript">
+              (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+            Cal("init", "30min", {origin:"https://app.cal.com"});
+            Cal.config = Cal.config || {};
+            Cal.config.forwardQueryParams = true;
 
-        <div id="texte-formulaire" class="zone-formulaire">
-            <div class="titre-formulaire">Formulaire :</div>
+              Cal.ns["30min"]("inline", {
+                elementOrSelector:"#my-cal-inline-30min",
+                config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+                calLink: "jc-delisle-uzgm1h/30min",
+              });
 
-            <p>
-                <label for="champ-nom"><strong>Nom :</strong> (donnez le nom que vous souhaitez que j’utilise pour nos communications)</label><br>
-                <input type="text" id="champ-nom" class="champ-texte" placeholder="Votre nom ou prénom souhaité">
-            </p>
-
-            <p><strong>Distinction : Tutoiement ou vouvoiement.</strong> Veuillez indiquer votre choix !</p>
-            <ul class="liste-choix">
-                <li><label><input type="radio" name="distinction" id="rad-vouvoiement" value="Je préfère le vouvoiement"> Je préfère le vouvoiement</label></li>
-                <li><label><input type="radio" name="distinction" id="rad-tutoiement" value="Je préfère le tutoiement"> Je préfère le tutoiement</label></li>
-            </ul>
-
-            <p>
-                <label for="champ-courriel"><strong>Adresse courriel</strong> à utiliser pour que je vous envoie les liens Google Meet, pour que je puisse communiquer avec vous si nécessaire, et que vous utiliserez pour régler ma facture par virement Interac (<em>e-Transfer</em>) si vous voulez demeurer « incognito » :</label><br>
-                <input type="text" id="champ-courriel" class="champ-texte" placeholder="exemple@courriel.com">
-            </p>
-
-            <p><strong>Horaire de rendez-vous :</strong><br>
-            Présentement, les rendez-vous (d’une durée de 50 minutes) sont disponibles les jeudis et dimanches aux heures suivantes :</p>
-            <ul class="liste-horaire">
-                <li><strong>Jeudi :</strong> 9 h à 9 h 50, midi à 12 h 50, et 15 h à 15 h 50</li>
-                <li><strong>Dimanche :</strong> midi à 12 h 50, et 15 h à 15 h 50</li>
-            </ul>
-
-            <div class="grille-rdv">
-                <div class="bloc-selecteur">
-                    <label for="champ-date"><strong>Date choisie :</strong></label><br>
-                    <input type="date" id="champ-date" class="champ-select" onchange="synchroniserDate()">
-                </div>
-
-                <div class="bloc-selecteur">
-                    <label for="champ-journee"><strong>Journée (indiquée par défaut) :</strong></label><br>
-                    <input type="text" id="champ-journee" class="champ-select champ-verrouille" value="-- Choisir une date --" readonly tabindex="-1">
-                </div>
-
-                <div class="bloc-selecteur">
-                    <label for="select-plage"><strong>Plage horaire (50 minutes) :</strong></label><br>
-                    <select id="select-plage" class="champ-select">
-                        <option value="">-- Choisir d'abord la date --</option>
-                    </select>
-                </div>
-            </div>
-
-            <div id="avertissement-jour" class="avertissement-jour">
-                ⚠ Attention : la date sélectionnée n'est ni un jeudi ni un dimanche. Veuillez choisir une date correspondant à un jeudi ou un dimanche.
-            </div>
-
-            <p style="margin-top: 20px;"><strong>Engagement de votre part :</strong><br>
-            J’ai lu et compris les informations des pages suivantes, cochez les cases pour confirmer votre engagement :</p>
-            <ul class="liste-choix">
-                <li><label><input type="checkbox" id="chk-confidentialite"> « Engagement de confidentialité et exceptions »</label></li>
-                <li><label><input type="checkbox" id="chk-reglement"> « Règlement des honoraires »</label></li>
-            </ul>
-
-            <div class="fin-formulaire">Fin du formulaire !</div>
+              Cal.ns["30min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+              </script>
+              <!-- Cal inline embed code ends -->
         </div>
 
         <div class="encadre-courriel">
-            Pour prendre un rendez-vous, veuillez communiquer par courriel à :<br>
+            Pour toute question ou communication directe, vous pouvez écrire à :<br>
             <a href="mailto:jc@jc-solutio.ca">jc@jc-solutio.ca</a>
         </div>
 
@@ -501,169 +310,6 @@
             &copy; 2026 JC-SolutiO — Tous droits réservés.
         </footer>
     </div>
-
-    <script>
-        let creneauxReserves = [];
-
-        const plagesParJournee = {
-            "Jeudi": [
-                "9 h à 9 h 50",
-                "Midi à 12 h 50",
-                "15 h à 15 h 50"
-            ],
-            "Dimanche": [
-                "Midi à 12 h 50",
-                "15 h à 15 h 50"
-            ]
-        };
-
-        const nomsJours = [
-            "Dimanche",
-            "Lundi",
-            "Mardi",
-            "Mercredi",
-            "Jeudi",
-            "Vendredi",
-            "Samedi"
-        ];
-
-        function chargerDisponibilites() {
-            fetch("disponibilites.json?v=" + Date.now())
-                .then(function(reponse) {
-                    if (!reponse.ok) throw new Error("Fichier non disponible");
-                    return reponse.json();
-                })
-                .then(function(donnees) {
-                    if (Array.isArray(donnees.creneauxReserves)) {
-                        creneauxReserves = donnees.creneauxReserves;
-                    }
-                    if (document.getElementById("champ-date").value) {
-                        synchroniserDate();
-                    }
-                })
-                .catch(function() {
-                    creneauxReserves = [];
-                });
-        }
-
-        function estReserve(dateStr, plage) {
-            if (!dateStr) return false;
-            return creneauxReserves.includes(dateStr + "|" + plage);
-        }
-
-        function remplirPlages(journee, dateStr) {
-            const selectPlage = document.getElementById("select-plage");
-            selectPlage.innerHTML = "";
-
-            if (!plagesParJournee[journee]) {
-                const opt = document.createElement("option");
-                opt.value = "";
-                opt.textContent = "-- Aucune plage disponible pour ce jour --";
-                selectPlage.appendChild(opt);
-                return;
-            }
-
-            const optDefaut = document.createElement("option");
-            optDefaut.value = "";
-            optDefaut.textContent = "-- Choisir une plage horaire --";
-            selectPlage.appendChild(optDefaut);
-
-            plagesParJournee[journee].forEach(function(plage) {
-                const opt = document.createElement("option");
-                if (estReserve(dateStr, plage)) {
-                    opt.value = "";
-                    opt.textContent = plage + " (Non disponible)";
-                    opt.disabled = true;
-                } else {
-                    opt.value = plage;
-                    opt.textContent = plage;
-                }
-                selectPlage.appendChild(opt);
-            });
-        }
-
-        function synchroniserDate() {
-            const valDate = document.getElementById("champ-date").value;
-            const champJournee = document.getElementById("champ-journee");
-            const avertissement = document.getElementById("avertissement-jour");
-            const selectPlage = document.getElementById("select-plage");
-
-            if (!valDate) {
-                champJournee.value = "-- Choisir une date --";
-                avertissement.style.display = "none";
-                selectPlage.innerHTML = '<option value="">-- Choisir d\'abord la date --</option>';
-                return;
-            }
-
-            const parties = valDate.split("-");
-            const dateObj = new Date(parseInt(parties[0], 10), parseInt(parties[1], 10) - 1, parseInt(parties[2], 10));
-            const nomJour = nomsJours[dateObj.getDay()];
-
-            champJournee.value = nomJour;
-
-            if (nomJour === "Jeudi" || nomJour === "Dimanche") {
-                avertissement.style.display = "none";
-                remplirPlages(nomJour, valDate);
-            } else {
-                avertissement.style.display = "block";
-                remplirPlages(null, valDate);
-            }
-        }
-
-        function caseTexte(id) {
-            return document.getElementById(id).checked ? "[X]" : "[ ]";
-        }
-
-        function valeurChamp(id) {
-            const val = document.getElementById(id).value.trim();
-            return val ? val : "_________________________________________";
-        }
-
-        function copierFormulaire() {
-            const dateChoisie = document.getElementById("champ-date").value || "________________";
-            const journeeChoisie = document.getElementById("champ-journee").value || "________________";
-            const plageChoisie = document.getElementById("select-plage").value || "________________";
-
-            const texte = [
-                "Formulaire :",
-                "",
-                "Nom : (donnez le nom que vous souhaitez que j’utilise pour nos communications)",
-                valeurChamp("champ-nom"),
-                "",
-                "Distinction : Tutoiement ou vouvoiement. Veuillez indiquer votre choix !",
-                caseTexte("rad-vouvoiement") + " Je préfère le vouvoiement",
-                caseTexte("rad-tutoiement") + " Je préfère le tutoiement",
-                "",
-                "Adresse courriel à utiliser pour que je vous envoie les liens Google Meet, pour que je puisse communiquer avec vous si nécessaire, et que vous utiliserez pour régler ma facture par virement Interac (e-Transfer) si vous voulez demeurer « incognito » :",
-                valeurChamp("champ-courriel"),
-                "",
-                "Horaire de rendez-vous :",
-                "Présentement, les rendez-vous (d’une durée de 50 minutes) sont disponibles les jeudis et dimanches aux heures suivantes :",
-                "- Jeudi : 9 h à 9 h 50, midi à 12 h 50, et 15 h à 15 h 50",
-                "- Dimanche : midi à 12 h 50, et 15 h à 15 h 50",
-                "",
-                "Date et heure choisies :",
-                "Date : " + dateChoisie + " | Journée : " + journeeChoisie + " | Plage : " + plageChoisie,
-                "",
-                "Engagement de votre part :",
-                "J’ai lu et compris les informations des pages suivantes, cochez les cases pour confirmer votre engagement :",
-                caseTexte("chk-confidentialite") + " « Engagement de confidentialité et exceptions »",
-                caseTexte("chk-reglement") + " « Règlement des honoraires »",
-                "",
-                "Fin du formulaire !"
-            ].join("\n");
-
-            navigator.clipboard.writeText(texte).then(function() {
-                const msg = document.getElementById("msg-copie");
-                msg.style.display = "inline";
-                setTimeout(function() {
-                    msg.style.display = "none";
-                }, 4000);
-            });
-        }
-
-        chargerDisponibilites();
-    </script>
 
 </body>
 </html>
