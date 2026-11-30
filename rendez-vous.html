@@ -278,11 +278,12 @@
               Cal("init", "30min", {origin:"https://app.cal.com"});
               Cal.config = Cal.config || {};
               Cal.config.forwardQueryParams = true;
+              Cal.config.language = "fr";
 
               Cal.ns["30min"]("inline", {
                 elementOrSelector:"#my-cal-inline-30min",
                 config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","language":"fr"},
-                calLink: "jc-delisle-uzgm1h/30min",
+                calLink: "jc-delisle-uzgm1h/30min?lang=fr",
               });
 
               Cal.ns["30min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view","language":"fr"});
