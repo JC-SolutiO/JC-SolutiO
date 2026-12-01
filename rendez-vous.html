@@ -145,14 +145,12 @@
             border-radius: 8px;
             padding: 16px;
             margin: 15px 0 30px 0;
-            min-height: 700px;
         }
 
-        .cadre-cal {
+        #my-cal-inline-30min {
             width: 100%;
             height: 700px;
-            border: none;
-            display: block;
+            overflow: auto;
         }
 
         .encadre-courriel {
@@ -239,9 +237,8 @@
             }
             .zone-cal-embed {
                 padding: 10px;
-                min-height: 620px;
             }
-            .cadre-cal {
+            #my-cal-inline-30min {
                 height: 620px;
             }
         }
@@ -284,12 +281,23 @@
         <p><a href="https://cal.com/jc-delisle-uzgm1h/30min" target="_blank" rel="noopener noreferrer">Ouvrir la page complète de prise de rendez-vous</a></p>
 
         <div class="zone-cal-embed">
-            <iframe
-                src="https://cal.com/jc-delisle-uzgm1h/30min?embed=true&locale=fr"
-                title="Calendrier de réservation Cal.com"
-                class="cadre-cal"
-                loading="lazy">
-            </iframe>
+            <!-- Cal inline embed code begins -->
+            <div id="my-cal-inline-30min"></div>
+            <script type="text/javascript">
+              (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+              Cal("init", "30min", {origin:"https://app.cal.com"});
+              Cal.config = Cal.config || {};
+              Cal.config.forwardQueryParams = true;
+
+              Cal.ns["30min"]("inline", {
+                elementOrSelector:"#my-cal-inline-30min",
+                config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","lang":"fr"},
+                calLink: "jc-delisle-uzgm1h/30min",
+              });
+
+              Cal.ns["30min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+            </script>
+            <!-- Cal inline embed code ends -->
         </div>
 
         <div class="encadre-courriel">
