@@ -1,1 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes frais et ma garantie — JC-SolutiO</title>
+    <style>
+        :root {
+            --bleu-principal: #1b4965;
+            --rouge-accent: #c1121f;
+            --fond-pastel: #e6f2fa;
+            --texte-sombre: #212529;
+            --gris-doux: #6c757d;
+            --fonte-originale: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --fonte-texte: "Lucida Calligraphy", "Apple Chancery", cursive;
+            --fonte-times: "Times New Roman", Times, Georgia, serif;
+        }
 
+        body {
+            font-family: var(--fonte-texte);
+            line-height: 1.65;
+            color: var(--texte-sombre);
+            background-color: var(--fond-pastel);
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, .titre-site, .encadre-info, .encadre-paiement, footer {
+            font-family: var(--fonte-originale);
+        }
+
+        /* Bandeau En construction (à retirer lors du lancement officiel) */
+        .banniere-construction {
+            background-color: #fff3cd;
+            color: #664d03;
+            border-bottom: 4px solid #f59e0b;
+            text-align: center;
+            padding: 24px 20px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+            font-family: var(--fonte-originale);
+        }
+
+        .conteneur {
+            max-width: 960px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 45px 50px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Logo en haut à gauche */
+        .zone-logo {
+            margin-bottom: 20px;
+        }
+
+        .logo-image {
+            max-width: 240px;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+        }
+
+        /* JC-SolutiO centré et en rouge */
+        .bandeau-marque {
+            width: 100%;
+            box-sizing: border-box;
+            border-bottom: 3px solid var(--bleu-principal);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .titre-site {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--rouge-accent);
+            text-decoration: none;
+            display: inline-block;
+            line-height: 1.2;
+        }
+
+        .titre-site span {
+            color: var(--rouge-accent);
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        header {
+            margin-bottom: 25px;
+        }
+
+        /* Barre de navigation verticale avec lettrage en noir */
+        nav {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        nav a, nav .page-courante, nav .lien-inactif {
+            text-decoration: none;
+            color: #000000;
+            background-color: #eef4f8;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        nav a:hover {
+            background-color: var(--bleu-principal);
+            color: #ffffff;
+        }
+
+        nav .page-courante {
+            background-color: #dce8f2;
+            font-weight: 700;
+            cursor: default;
+        }
+
+        nav .lien-inactif {
+            cursor: default;
+        }
+
+        h1 {
+            color: var(--bleu-principal);
+            font-size: 2rem;
+            margin-top: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--bleu-principal);
+            font-size: 1.45rem;
+            margin-top: 38px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eef4f8;
+        }
+
+        h3 {
+            color: var(--bleu-principal);
+            font-size: 1.15rem;
+            margin-top: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* Bloc en fonte Times */
+        .bloc-times, .bloc-times h3, .bloc-times ul, .bloc-times li {
+            font-family: var(--fonte-times);
+        }
+
+        .intro-humour {
+            font-size: 1.03rem;
+            margin-bottom: 30px;
+        }
+
+        ul {
+            padding-left: 22px;
+            margin: 15px 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        .encadre-info {
+            background-color: #f1f5f9;
+            border-left: 5px solid var(--rouge-accent);
+            padding: 20px 24px;
+            margin: 28px 0;
+            border-radius: 0 6px 6px 0;
+            font-size: 1rem;
+        }
+
+        .encadre-info strong.titre-encadre {
+            display: block;
+            color: var(--bleu-principal);
+            font-size: 1.12rem;
+            margin-bottom: 8px;
+        }
+
+        .encadre-paiement {
+            background-color: #eef4f8;
+            border-left: 5px solid var(--bleu-principal);
+            padding: 18px 24px;
+            margin: 25px 0;
+            border-radius: 0 6px 6px 0;
+            font-size: 1rem;
+        }
+
+        .retour-accueil {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            font-family: var(--fonte-originale);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--bleu-principal);
+            background-color: #eef4f8;
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .retour-accueil:hover {
+            background-color: var(--bleu-principal);
+            color: #ffffff;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+            color: var(--gris-doux);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .banniere-construction {
+                font-size: 1.2rem;
+                padding: 18px 15px;
+            }
+            .conteneur {
+                margin: 15px;
+                padding: 25px 20px;
+            }
+            h1 {
+                font-size: 1.65rem;
+            }
+            .titre-site, .titre-site span {
+                font-size: 2.2rem;
+            }
+            .logo-image {
+                max-width: 190px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DÉBUT DU BANDEAU EN CONSTRUCTION -->
+    <div class="banniere-construction">
+        🚧 SITE EN COURS DE CONSTRUCTION — Le contenu complet sera mis en ligne prochainement.
+    </div>
+    <!-- FIN DU BANDEAU EN CONSTRUCTION -->
+
+    <div class="conteneur">
+        <div class="zone-logo">
+            <img src="Logo JC-Solutio_3.jpeg" alt="Logo JC-SolutiO" class="logo-image">
+        </div>
+
+        <div class="bandeau-marque">
+            <a href="index.html" class="titre-site">JC-<span>SolutiO</span></a>
+        </div>
+
+        <header>
+            <nav>
+                <a href="services.html">Services offerts</a>
+                <span class="page-courante">Mes frais et ma garantie</span>
+                <a href="confidentialite.html">Engagement de confidentialité et exceptions</a>
+                <a href="#reglement">Règlement des honoraires</a>
+                <a href="rendez-vous.html">Prendre un rendez-vous</a>
+            </nav>
+        </header>
+
+        <h1>Mes frais et ma garantie</h1>
+
+        <p class="intro-humour">
+            « Satisfaction garantie ou problème remis ! » J'aime glisser ce vieux clin d'œil pour rappeler que le sérieux d'une démarche n'exclut jamais l'humour. Prendre un peu de recul pour sourire d'une situation complexe permet souvent de relâcher la pression et de faire émerger de nouvelles pistes de solution. D'ailleurs, dans l'horoscope chinois, je suis du signe du Singe — et j'en assume pleinement la vivacité d'esprit, la curiosité et le côté ingénieux !
+        </p>
+
+        <section>
+            <h2>Tarification et modalités</h2>
+            <ul>
+                <li><strong>Honoraires :</strong> 120 $ par séance (un tarif tout compris, sans taxes).</li>
+                <li><strong>Déroulement d'une séance (1 heure) :</strong> Chaque bloc horaire comprend 50 minutes d'entretien individuel, suivies de 10 minutes consacrées à la mise à jour de votre dossier et à la préparation de notre prochaine rencontre.</li>
+                <li><strong>Modalités de paiement :</strong> Le règlement s'effectue immédiatement après la séance. Un reçu officiel vous est ensuite transmis par courriel.</li>
+            </ul>
+
+            <div class="encadre-info">
+                <strong class="titre-encadre">Un avantage direct pour vous : aucune taxe ajoutée</strong>
+                <strong>JC-SolutiO</strong> est une entreprise individuelle à taille humaine, développée comme activité complémentaire (<em>side hustle</em>). Mon chiffre d'affaires demeurant sous le seuil de revenu annuel exigé par les autorités fiscales, je ne perçois ni TPS ni TVQ/TVH — une économie directe dont vous profitez pleinement.
+            </div>
+        </section>
+
+        <section>
+            <h2>Politique en cas d'insatisfaction ou de non-paiement</h2>
+
+            <div class="encadre-info">
+                <strong class="titre-encadre">Ma philosophie : votre satisfaction avant tout</strong>
+                Mon objectif premier est de vous apporter une aide concrète et utile. Si mes conseils ont contribué à débloquer votre situation ou à éclairer votre réflexion, j'en suis ravi. En revanche, si vous n'êtes pas satisfait du service reçu, vous n'avez rien à payer.
+            </div>
+
+            <div class="bloc-times">
+                <h3>Que se passe-t-il si une facture demeure impayée ?</h3>
+                <ul>
+                    <li><strong>Aucune poursuite ni pénalité :</strong> Aucuns frais d'intérêt ni pénalité de retard ne sont jamais appliqués, et aucune démarche de recouvrement n'est entreprise.</li>
+                    <li><strong>Inscription sur une liste interne (« liste jaune ») :</strong> L'adresse courriel associée à un solde impayé est simplement placée sur une liste interne réservée aux clients insatisfaits, afin d'éviter toute nouvelle prise de rendez-vous.</li>
+                    <li><strong>Confidentialité absolue :</strong> Cette liste demeure strictement confidentielle. Les adresses qui y figurent ne sont jamais partagées, divulguées ni utilisées pour laisser un avis négatif.</li>
+                    <li><strong>Possibilité de réactiver votre accès :</strong> Vous pouvez régler votre solde à votre rythme, en un ou plusieurs versements. Dès que la note est acquittée, votre adresse courriel est automatiquement retirée de la liste et vous pouvez de nouveau faire appel à mes services.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="reglement">
+            <h2>Règlement des honoraires</h2>
+            <div class="encadre-paiement">
+                Les paiements s'effectuent exclusivement par voie électronique (virement Interac / <em>e-Transfer</em>) à l'adresse suivante :
+                <div style="text-align: center; margin-top: 10px;">
+                    <strong style="white-space: nowrap;">jc@jc-solutio.ca</strong>
+                </div>
+            </div>
+        </section>
+
+        <a href="index.html" class="retour-accueil">&larr; Retour à l'accueil</a>
+
+        <footer>
+            &copy; 2026 JC-SolutiO — Tous droits réservés.
+        </footer>
+    </div>
+
+</body>
+</html>
