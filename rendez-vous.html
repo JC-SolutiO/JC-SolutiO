@@ -92,7 +92,7 @@
             margin-bottom: 25px;
         }
 
-        /* Barre de navigation vertie avec lettrage en noir */
+        /* Barre de navigation verticale avec lettrage en noir */
         nav {
             display: flex;
             flex-direction: column;
@@ -102,6 +102,7 @@
         }
 
         nav a, nav .page-courante {
+            font-family: var(--fonte-texte);
             text-decoration: none;
             color: #000000;
             background-color: #eef4f8;
@@ -144,7 +145,14 @@
             border-radius: 8px;
             padding: 16px;
             margin: 15px 0 30px 0;
-            min-height: 680px;
+            min-height: 700px;
+        }
+
+        .cadre-cal {
+            width: 100%;
+            height: 700px;
+            border: none;
+            display: block;
         }
 
         .encadre-courriel {
@@ -231,7 +239,10 @@
             }
             .zone-cal-embed {
                 padding: 10px;
-                min-height: 600px;
+                min-height: 620px;
+            }
+            .cadre-cal {
+                height: 620px;
             }
         }
     </style>
@@ -255,6 +266,7 @@
 
         <header>
             <nav>
+                <a href="index.html">Page d'accueil</a>
                 <a href="services.html">Services offerts</a>
                 <a href="frais.html">Mes frais et ma garantie</a>
                 <a href="confidentialite.html">Engagement de confidentialité et exceptions</a>
@@ -268,16 +280,16 @@
         <p class="intro-rdv">
             Sélectionnez une date et une plage horaire disponibles directement dans le calendrier ci-dessous afin de planifier votre rendez-vous.
         </p>
-<p><a href="https://cal.com/jc-delisle-uzgm1h/30min" target="_blank" rel="noopener noreferrer">Ouvrir la page complète de prise de rendez-vous</a></p>
-<div class="zone-cal-embed">
+
+        <p><a href="https://cal.com/jc-delisle-uzgm1h/30min" target="_blank" rel="noopener noreferrer">Ouvrir la page complète de prise de rendez-vous</a></p>
+
+        <div class="zone-cal-embed">
             <iframe
                 src="https://cal.com/jc-delisle-uzgm1h/30min?embed=true&locale=fr"
                 title="Calendrier de réservation Cal.com"
                 class="cadre-cal"
                 loading="lazy">
             </iframe>
-        </div>
-            <!-- Cal inline embed code ends -->
         </div>
 
         <div class="encadre-courriel">
