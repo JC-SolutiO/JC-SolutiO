@@ -1,78 +1,63 @@
-<!DOCTYPE html>
-<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prendre un rendez-vous — JC-SolutiO</title>
-    <style>
-        :root {
-            --bleu-principal: #1b4965;
-            --rouge-accent: #c1121f;
-            --fond-pastel: #e6f2fa;
-            --texte-sombre: #212529;
-            --gris-doux: #6c757d;
-            --fonte-originale: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --fonte-texte: "Lucida Calligraphy", "Apple Chancery", cursive;
-            --fonte-times: "Times New Roman", Times, Georgia, serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JC-SolutiO — Coaching et aide à la décision</title>
+    <title>JC-SolutiO — Prise de décision et coaching de vie</title>
+<style>
+:root {
+--bleu-principal: #1b4965;
+@@ -24,7 +24,7 @@
+padding: 0;
+}
 
-        body {
-            font-family: var(--fonte-texte);
-            line-height: 1.65;
-            color: var(--texte-sombre);
-            background-color: var(--fond-pastel);
-            margin: 0;
-            padding: 0;
-        }
+        h1, h2, h3, .titre-site, .encadre-credo, .note-bas-page {
+        h1, h2, h3, .titre-site, .encadre-bienvenue, .encadre-disponibilite, footer {
+font-family: var(--fonte-originale);
+}
 
-        h1, h2, h3, .titre-site, .encadre-courriel, .encadre-annulation, footer {
-            font-family: var(--fonte-originale);
-        }
-
-        /* Bandeau En construction (à retirer lors du lancement officiel) */
-        .banniere-construction {
-            background-color: #fff3cd;
-            color: #664d03;
-            border-bottom: 4px solid #f59e0b;
-            text-align: center;
-            padding: 24px 20px;
-            font-weight: 800;
-            font-size: 1.5rem;
-            letter-spacing: 0.5px;
-            font-family: var(--fonte-originale);
-        }
-
-        .conteneur {
-            max-width: 960px;
-            margin: 40px auto;
-            background: #ffffff;
-            padding: 45px 50px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-        }
+@@ -50,9 +50,19 @@
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
 
         /* Logo en haut à gauche */
-        .zone-logo {
+        /* Rangée du haut : Logo à gauche, JC-SolutiO centré et en rouge */
+        .rangee-haut {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--bleu-principal);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+.zone-logo {
             margin-bottom: 20px;
-        }
+            flex: 0 0 auto;
+}
 
-        .logo-image {
-            max-width: 240px;
-            height: auto;
-            display: block;
-            border-radius: 6px;
-        }
+.logo-image {
+@@ -62,52 +72,45 @@
+border-radius: 6px;
+}
 
-        /* JC-SolutiO centré et en rouge */
-        .bandeau-marque {
+        /* Titre de bienvenue centré sur toute la largeur en dessous du logo */
+        .bandeau-bienvenue {
             width: 100%;
             box-sizing: border-box;
             border-bottom: 3px solid var(--bleu-principal);
             padding-bottom: 20px;
-            margin-bottom: 25px;
-            text-align: center;
-        }
+            margin-bottom: 30px;
+        .bandeau-marque {
+            flex: 1;
+text-align: center;
+}
 
+        h1 {
+            color: var(--bleu-principal);
+            font-size: 2.2rem;
+            margin: 0;
+            line-height: 1.25;
         .titre-site {
             font-size: 3rem;
             font-weight: 800;
@@ -80,234 +65,228 @@
             text-decoration: none;
             display: inline-block;
             line-height: 1.2;
-        }
+}
 
+        .nom-marque {
         .titre-site span {
-            color: var(--rouge-accent);
-            font-size: 3rem;
+color: var(--rouge-accent);
             font-weight: 800;
-        }
+font-size: 3rem;
+            display: inline-block;
+            margin-left: 6px;
+            font-weight: 800;
+}
 
-        header {
-            margin-bottom: 25px;
-        }
+        /* Zone inférieure : liens à gauche, texte équilibré à droite */
+        /* Rangée basse : Liens à gauche, texte de présentation à droite */
+.rangee-basse {
+display: flex;
+align-items: flex-start;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 30px;
+            gap: 35px;
+}
 
-        /* Barre de navigation vertie avec lettrage en noir */
+.colonne-liens {
+            flex: 0 0 32%;
+            flex: 0 0 260px;
+}
+
+         {
         nav {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 12px;
-            margin-top: 10px;
-        }
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 12px;
+}
 
-        nav a, nav .page-courante {
-            text-decoration: none;
+         a {
+        nav a {
+text-decoration: none;
+color: #000000;
+background-color: #eef4f8;
+@@ -120,83 +123,51 @@
+transition: background-color 0.2s, color 0.2s;
+}
+
+         a:hover {
+        nav a:hover {
+background-color: var(--bleu-principal);
+color: #ffffff;
+}
+
+        .etiquette- {
             color: #000000;
             background-color: #eef4f8;
             padding: 10px 16px;
             border-radius: 6px;
             font-weight: 600;
             font-size: 0.95rem;
+            width: 100%;
             box-sizing: border-box;
-            transition: background-color 0.2s, color 0.2s;
-        }
-
-        nav a:hover {
-            background-color: var(--bleu-principal);
-            color: #ffffff;
-        }
-
-        nav .page-courante {
-            background-color: #dce8f2;
-            font-weight: 700;
             cursor: default;
         }
 
-        h1 {
-            color: var(--bleu-principal);
-            font-size: 2rem;
-            margin-top: 10px;
-            margin-bottom: 25px;
-            text-align: center;
+        .colonne-texte {
+        .colonne-contenu {
+flex: 1;
+            display: flex;
+            align-items: center;
+}
+
+        .intro p {
+            font-size: 1.05rem;
+            margin: 0;
+            text-align: justify;
         }
 
-        .intro-rdv {
-            font-size: 1.03rem;
-            margin-bottom: 25px;
-        }
-
-        /* Zone d'intégration du calendrier Cal.com */
-        .zone-cal-embed {
-            background-color: #f8fafc;
-            border: 2px solid var(--bleu-principal);
-            border-radius: 8px;
-            padding: 12px;
-            margin: 15px 0 30px 0;
-        }
-
-        .cadre-cal {
+        /* Encadré Mon crédo en pleine largeur et fonte d'origine */
+        .encadre-credo {
             width: 100%;
-            height: 760px;
-            border: none;
-            border-radius: 6px;
-            display: block;
+            box-sizing: border-box;
+        .encadre-bienvenue {
+background-color: #f1f5f9;
+border-left: 5px solid var(--rouge-accent);
+            padding: 18px 22px;
+            margin: 25px 0 30px 0;
+            padding: 20px 24px;
+            margin-bottom: 25px;
+border-radius: 0 6px 6px 0;
         }
 
-        .encadre-courriel {
+        .encadre-credo p {
+            margin: 6px 0;
+font-size: 1.05rem;
+}
+
+        .encadre-credo a {
+            color: #000000;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .encadre-credo a:hover {
+            text-decoration: underline;
+        p {
+            margin: 16px 0;
+}
+
+        /* Indication du service en ligne tout en bas, non italique et bleu foncé */
+        .note-bas-page {
+            font-family: var(--fonte-originale);
+            font-style: normal;
+            font-weight: 600;
+            color: var(--bleu-principal);
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        .encadre-disponibilite {
             background-color: #eef4f8;
             border-left: 5px solid var(--bleu-principal);
             padding: 18px 24px;
             margin: 25px 0;
             border-radius: 0 6px 6px 0;
-            font-size: 1.02rem;
-            text-align: center;
-        }
+font-size: 1rem;
+}
 
-        .encadre-courriel a {
-            color: var(--bleu-principal);
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .encadre-courriel a:hover {
-            text-decoration: underline;
-        }
-
-        .encadre-annulation {
-            background-color: #f1f5f9;
-            border-left: 5px solid var(--rouge-accent);
-            padding: 18px 24px;
-            margin: 25px 0;
-            border-radius: 0 6px 6px 0;
-            font-size: 1rem;
-        }
-
-        .encadre-annulation strong.titre-annulation {
-            display: block;
-            color: var(--rouge-accent);
-            font-size: 1.08rem;
-            margin-bottom: 6px;
-        }
-
-        .retour-accueil {
-            display: inline-block;
-            margin-top: 30px;
-            text-decoration: none;
-            font-family: var(--fonte-originale);
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--bleu-principal);
-            background-color: #eef4f8;
-            padding: 8px 14px;
-            border-radius: 6px;
-            transition: background-color 0.2s, color 0.2s;
-        }
-
-        .retour-accueil:hover {
-            background-color: var(--bleu-principal);
-            color: #ffffff;
-        }
-
-        footer {
-            text-align: center;
+footer {
+text-align: center;
+            margin-top: 20px;
             margin-top: 50px;
-            padding-top: 20px;
-            border-top: 1px solid #dee2e6;
-            color: var(--gris-doux);
-            font-size: 0.9rem;
-        }
+padding-top: 20px;
+border-top: 1px solid #dee2e6;
+color: var(--gris-doux);
+font-size: 0.9rem;
+}
 
-        @media (max-width: 600px) {
-            .banniere-construction {
-                font-size: 1.2rem;
-                padding: 18px 15px;
+        @media (max-width: 800px) {
+        @media (max-width: 768px) {
+            .rangee-haut {
+                flex-direction: column;
+                text-align: center;
             }
-            .conteneur {
-                margin: 15px;
-                padding: 25px 20px;
+.rangee-basse {
+flex-direction: column;
+gap: 25px;
+@@ -205,9 +176,6 @@
+flex: none;
+width: 100%;
+}
+            .intro p {
+                text-align: left;
             }
+}
+
+@media (max-width: 600px) {
+@@ -219,11 +187,8 @@
+margin: 15px;
+padding: 25px 20px;
+}
             h1 {
-                font-size: 1.65rem;
+                font-size: 1.75rem;
             }
+            .nom-marque {
+                font-size: 2.35rem;
             .titre-site, .titre-site span {
                 font-size: 2.2rem;
-            }
-            .logo-image {
-                max-width: 190px;
-            }
-            .zone-cal-embed {
-                padding: 8px;
-            }
-            .cadre-cal {
-                height: 680px;
-            }
-        }
-    </style>
-</head>
-<body>
+}
+.logo-image {
+max-width: 190px;
+@@ -240,14 +205,16 @@
+<!-- FIN DU BANDEAU EN CONSTRUCTION -->
 
-    <!-- DÉBUT DU BANDEAU EN CONSTRUCTION -->
-    <div class="banniere-construction">
-        🚧 SITE EN COURS DE CONSTRUCTION — Le contenu complet sera mis en ligne prochainement.
-    </div>
-    <!-- FIN DU BANDEAU EN CONSTRUCTION -->
-
-    <div class="conteneur">
+<div class="conteneur">
         <div class="zone-logo">
             <img src="Logo JC-Solutio_3.jpeg" alt="Logo JC-SolutiO" class="logo-image">
-        </div>
+        <div class="rangee-haut">
+            <div class="zone-logo">
+                <img src="Logo JC-Solutio_3.jpeg" alt="Logo JC-SolutiO" class="logo-image">
+            </div>
 
-        <div class="bandeau-marque">
-            <a href="index.html" class="titre-site">JC-<span>SolutiO</span></a>
-        </div>
+            <div class="bandeau-marque">
+                <a href="index.html" class="titre-site">JC-<span>SolutiO</span></a>
+            </div>
+</div>
 
-        <header>
-            <nav>
-                <a href="services.html">Services offerts</a>
-                <a href="frais.html">Mes frais et ma garantie</a>
-                <a href="confidentialite.html">Engagement de confidentialité et exceptions</a>
-                <a href="frais.html#reglement">Règlement des honoraires</a>
-                <span class="page-courante">Prendre un rendez-vous</span>
-            </nav>
+        <header class="bandeau-bienvenue">
+            <h1>Bienvenue chez <span class="nom-marque">JC-SolutiO</span></h1>
         </header>
 
-        <h1>Pour prendre un rendez-vous</h1>
+<div class="rangee-basse">
+<aside class="colonne-liens">
+<nav>
+@@ -260,19 +227,24 @@ <h1>Bienvenue chez <span class="nom-marque">JC-SolutiO</span></h1>
+</nav>
+</aside>
 
-        <p class="intro-rdv">
-            Sélectionnez une date et une plage horaire disponibles directement dans le calendrier ci-dessous afin de planifier votre rendez-vous.
-        </p>
+            <section class="intro colonne-texte">
+            <main class="colonne-contenu">
+                <div class="encadre-bienvenue">
+                    Bienvenue chez <strong>JC-SolutiO</strong>, votre espace d'accompagnement pour éclairer vos choix et faire avancer vos projets en toute confiance.
+                </div>
 
-        <div class="zone-cal-embed">
-            <iframe
-                src="https://cal.com/jc-delisle-uzgm1h/30min?embed=true&lang=fr"
-                title="Calendrier de réservation Cal.com"
-                class="cadre-cal"
-                loading="lazy">
-            </iframe>
+<p>
+                    Maintenant à la retraite, j'ai choisi de mettre mon expérience et mon savoir-faire au service du bien-être des autres. Doté d'un esprit analytique et profondément logique, j'excelle à remonter à la source des problèmes pour les résoudre efficacement. Mon rôle est de vous offrir ce regard neutre et structuré afin de démêler les situations complexes et de vous accompagner vers des décisions réfléchies et durables.
+                    Que vous soyez confronté à une décision importante ou que vous souhaitiez retrouver de l'élan dans votre vie personnelle ou professionnelle, je vous offre un accompagnement structuré, confidentiel et entièrement centré sur vos besoins.
+</p>
+            </section>
         </div>
 
-        <div class="encadre-courriel">
-            Pour toute question ou communication directe, vous pouvez écrire à :<br>
-            <a href="mailto:jc@jc-solutio.ca">jc@jc-solutio.ca</a>
+        <div class="encadre-credo">
+            <p><strong>Mon crédo : La discrétion !</strong><br>
+            Voir la section <a href="confidentialite.html">« Engagement de confidentialité »</a>.</p>
+        </div>
+                <p>
+                    Vous pouvez explorer les différentes sections à gauche pour découvrir l'origine de <strong>JC-SolutiO</strong>, les services offerts, mes tarifs et ma garantie de satisfaction, mon engagement de confidentialité ainsi que les modalités pour prendre rendez-vous.
+                </p>
+
+        <p class="note-bas-page">À noter : Mes services sont offerts en ligne seulement.</p>
+                <div class="encadre-disponibilite">
+                    <strong>Consultations en ligne :</strong> Séances individuelles d'une heure (50 minutes d'entretien et 10 minutes de préparation de dossier), tenues par visioconférence en toute discrétion.
+                </div>
+            </main>
         </div>
 
-        <div class="encadre-annulation">
-            <strong class="titre-annulation">Important</strong>
-            Prenez note que je me réserve le droit d’interrompre un entretien en cas d’attitude violente ou déplacée. Le cas échéant, la totalité des frais du rendez-vous demeurera exigible. Mes conditions de garantie s’appliquent toujours.
-        </div>
-
-        <div class="encadre-annulation">
-            <strong class="titre-annulation">Politique d'annulation</strong>
-            Si vous devez annuler un rendez-vous, vous devez le faire au moins une heure avant l'heure prévue. À défaut d’annuler un rendez-vous avant ce délai, un montant de 20,00 $ vous sera facturé. La facture sera envoyée à l’adresse courriel que vous avez fournie.
-        </div>
-
-        <a href="index.html" class="retour-accueil">&larr; Retour à l'accueil</a>
-
-        <footer>
-            &copy; 2026 JC-SolutiO — Tous droits réservés.
-        </footer>
-    </div>
-
-</body>
-</html>
+<footer>
+&copy; 2026 JC-SolutiO — Tous droits réservés.
