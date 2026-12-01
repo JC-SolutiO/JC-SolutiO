@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accueil — JC-SolutiO</title>
+    <title>Page d'accueil — JC-SolutiO</title>
     <style>
         :root {
             --bleu-principal: #1b4965;
@@ -25,7 +25,7 @@
             padding: 0;
         }
 
-        h1, h2, h3, .titre-site, .encadre-courriel, footer, .dropbtn, .dropdown-content a, .lien-rdv {
+        h1, h2, h3, .titre-site, .encadre-courriel, footer {
             font-family: var(--fonte-originale);
         }
 
@@ -92,120 +92,50 @@
             margin-bottom: 30px;
         }
 
-        /* Navigation avec menu déroulant (dropdown) et prise de rendez-vous */
+        /* Barre de navigation verticale en cursive */
         nav {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 14px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
             margin-top: 10px;
         }
 
-        .dropdown {
-            position: relative;
-            display: inline-block;
-        }
-
-        .dropbtn {
-            background-color: #eef4f8;
-            color: #000000;
-            padding: 10px 16px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background-color 0.2s, color 0.2s;
-        }
-
-        .dropdown:hover .dropbtn,
-        .dropdown:focus-within .dropbtn {
-            background-color: var(--bleu-principal);
-            border-color: var(--bleu-principal);
-            color: #ffffff;
-        }
-
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            left: 0;
-            top: 100%;
-            background-color: #ffffff;
-            min-width: 300px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            z-index: 100;
-            padding: 6px 0;
-            margin-top: 4px;
-        }
-
-        .dropdown-content a {
-            color: #000000;
-            padding: 10px 16px;
+        nav a, nav .page-courante {
+            font-family: var(--fonte-texte);
             text-decoration: none;
-            display: block;
-            font-size: 0.95rem;
-            font-weight: 600;
-            transition: background-color 0.2s, color 0.2s;
-        }
-
-        .dropdown-content a:hover {
+            color: #000000;
             background-color: #eef4f8;
-            color: var(--bleu-principal);
-        }
-
-        .dropdown:hover .dropdown-content,
-        .dropdown:focus-within .dropdown-content {
-            display: block;
-        }
-
-        .lien-rdv {
-            text-decoration: none;
-            color: #ffffff;
-            background-color: var(--bleu-principal);
-            padding: 10px 18px;
+            padding: 10px 16px;
             border-radius: 6px;
             font-weight: 600;
             font-size: 0.95rem;
-            transition: background-color 0.2s;
+            box-sizing: border-box;
+            transition: background-color 0.2s, color 0.2s;
         }
 
-        .lien-rdv:hover {
-            background-color: #123347;
+        nav a:hover {
+            background-color: var(--bleu-principal);
+            color: #ffffff;
+        }
+
+        nav .page-courante {
+            background-color: #dce8f2;
+            font-weight: 700;
+            cursor: default;
         }
 
         h1 {
             color: var(--bleu-principal);
             font-size: 2rem;
-            margin-top: 10px;
+            margin-top: 15px;
             margin-bottom: 20px;
             text-align: center;
         }
 
-        .intro-accueil {
-            font-size: 1.05rem;
+        .contenu-accueil {
+            font-size: 1.03rem;
             margin-bottom: 25px;
-        }
-
-        .encadre-courriel {
-            background-color: #eef4f8;
-            border-left: 5px solid var(--bleu-principal);
-            padding: 18px 24px;
-            margin: 25px 0;
-            border-radius: 0 6px 6px 0;
-            font-size: 1.02rem;
-            text-align: center;
-        }
-
-        .encadre-courriel a {
-            color: var(--bleu-principal);
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .encadre-courriel a:hover {
-            text-decoration: underline;
         }
 
         footer {
@@ -257,29 +187,20 @@
 
         <header>
             <nav>
-                <div class="dropdown">
-                    <button class="dropbtn" type="button">Informations et services &#9662;</button>
-                    <div class="dropdown-content">
-                        <a href="services.html">Services offerts</a>
-                        <a href="frais.html">Mes frais et ma garantie</a>
-                        <a href="confidentialite.html">Engagement de confidentialité et exceptions</a>
-                        <a href="frais.html#reglement">Règlement des honoraires</a>
-                    </div>
-                </div>
-
-                <a href="rendez-vous.html" class="lien-rdv">Prendre un rendez-vous</a>
+                <span class="page-courante">Page d'accueil</span>
+                <a href="services.html">Services offerts</a>
+                <a href="frais.html">Mes frais et ma garantie</a>
+                <a href="confidentialite.html">Engagement de confidentialité et exceptions</a>
+                <a href="frais.html#reglement">Règlement des honoraires</a>
+                <a href="rendez-vous.html">Prendre un rendez-vous</a>
             </nav>
         </header>
 
-        <h1>Bienvenue chez JC-SolutiO</h1>
+        <h1>Page d'accueil</h1>
 
-        <p class="intro-accueil">
-            Consultations individuelles à distance. Utilisez le menu déroulant ci-dessus pour consulter les services offerts, les frais et la garantie, l'engagement de confidentialité et le règlement des honoraires, ou cliquez sur « Prendre un rendez-vous ».
-        </p>
-
-        <div class="encadre-courriel">
-            Pour toute question ou communication directe, vous pouvez écrire à :<br>
-            <a href="mailto:jc@jc-solutio.ca">jc@jc-solutio.ca</a>
+        <div class="contenu-accueil">
+            <!-- Insérez ici le texte de votre page d'accueil -->
+            <p>Texte de présentation à ajouter.</p>
         </div>
 
         <footer>
