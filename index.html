@@ -13,7 +13,6 @@
             --gris-doux: #6c757d;
             --fonte-originale: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             --fonte-texte: "Lucida Calligraphy", "Apple Chancery", cursive;
-            --fonte-times: "Times New Roman", Times, Georgia, serif;
         }
 
         body {
@@ -25,7 +24,7 @@
             padding: 0;
         }
 
-        h1, h2, h3, .titre-site, .encadre-courriel, footer {
+        h1, h2, h3, .titre-site, .encadre-credo, footer {
             font-family: var(--fonte-originale);
         }
 
@@ -91,7 +90,8 @@
         /* Zone avec la photo de fond sous la ligne du haut */
         .zone-banniere {
             position: relative;
-            background-image: url("Image%20Facebook.jpeg");
+            background-image: url("image-facebook.jpeg");
+            background-color: var(--bleu-principal);
             background-size: cover;
             background-position: center;
             padding: 25px 30px 35px 30px;
@@ -100,12 +100,11 @@
             overflow: hidden;
         }
 
-        /* Léger voile pour garder le texte lisible sur la photo */
         .zone-banniere::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.25);
             pointer-events: none;
         }
 
@@ -132,7 +131,7 @@
             font-family: var(--fonte-texte);
             text-decoration: none;
             color: #000000;
-            background-color: rgba(238, 244, 248, 0.90);
+            background-color: rgba(238, 244, 248, 0.92);
             padding: 10px 16px;
             border-radius: 6px;
             font-weight: 600;
@@ -147,7 +146,7 @@
         }
 
         nav .page-courante {
-            background-color: rgba(220, 232, 242, 0.95);
+            background-color: rgba(220, 232, 242, 0.96);
             font-weight: 700;
             cursor: default;
         }
@@ -158,12 +157,66 @@
             margin-top: 25px;
             margin-bottom: 10px;
             text-align: center;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
         }
 
-        .contenu-accueil {
+        h2 {
+            color: var(--bleu-principal);
+            font-size: 1.5rem;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #dce8f2;
+            padding-bottom: 6px;
+        }
+
+        h3 {
+            color: var(--bleu-principal);
+            font-size: 1.2rem;
+            margin-top: 22px;
+            margin-bottom: 8px;
+        }
+
+        .contenu-accueil p {
             font-size: 1.03rem;
-            margin-bottom: 25px;
+            margin-bottom: 16px;
+        }
+
+        .encadre-credo {
+            background-color: #f4f9fc;
+            border-left: 4px solid var(--bleu-principal);
+            padding: 16px 20px;
+            border-radius: 6px;
+            margin: 24px 0;
+        }
+
+        .encadre-credo p {
+            margin: 0 0 8px 0;
+            font-family: var(--fonte-texte);
+        }
+
+        .encadre-credo p:last-child {
+            margin-bottom: 0;
+        }
+
+        .liste-fonctions {
+            padding-left: 22px;
+            margin: 14px 0 20px 0;
+        }
+
+        .liste-fonctions li {
+            margin-bottom: 10px;
+        }
+
+        .encadre-anonymat {
+            background-color: #eef4f8;
+            border: 1px solid #c9dceb;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-top: 28px;
+        }
+
+        .encadre-anonymat p {
+            margin: 0;
         }
 
         footer {
@@ -231,10 +284,51 @@
             <h1>Page d'accueil</h1>
         </div>
 
-        <div class="contenu-accueil">
-            <!-- Insérez ici le texte de votre page d'accueil -->
-            <p>Texte de présentation à ajouter.</p>
-        </div>
+        <main class="contenu-accueil">
+            <p><strong>Bienvenue chez JC-SolutiO</strong></p>
+
+            <p>
+                Maintenant à la retraite, j'ai choisi de mettre mon expérience et mon savoir-faire au service du bien-être des autres. Doté d'un esprit analytique et profondément logique, j'excelle à remonter à la source des problèmes pour les résoudre efficacement. Mon rôle est de vous offrir ce regard neutre et structuré afin de démêler les situations complexes et de vous accompagner vers des décisions réfléchies et durables.
+            </p>
+
+            <div class="encadre-credo">
+                <p><strong>Mon crédo : La discrétion!</strong></p>
+                <p>Voir la section <a href="confidentialite.html">« Engagement de confidentialité et exceptions »</a></p>
+                <p><strong>À noter :</strong> Mes services sont offerts en ligne seulement.</p>
+            </div>
+
+            <h2>Services offerts</h2>
+
+            <h3>Accompagnement à la prise de décision</h3>
+            <p>
+                À l’aide d'une démarche décisionnelle rigoureuse et structurée, nous évaluons ensemble les différentes options qui s'offrent à vous afin d'identifier le choix le plus judicieux. Qu'il s'agisse de l'acquisition d'un bien immobilier, d'un changement de carrière, d'une décision en lien avec une relation personnelle, d'un achat important ou de tout autre projet de vie, vous bénéficiez d'un accompagnement sur mesure pour décider en toute confiance.
+            </p>
+
+            <h3>Coaching de vie : Avancez avec clarté et assurance</h3>
+            <p>
+                Parcourir un chemin exigeant, traverser une période de transition ou faire face à un blocage ponctuel peut parfois donner l'impression de faire du surplace. Dans ces moments charnières, disposer d'un regard extérieur neutre et d'une méthode structurée fait toute la différence.
+            </p>
+            <p>
+                Le coaching de vie agit comme un levier d'action et un repère stratégique. À travers un accompagnement confidentiel, bienveillant et résolument tourné vers vos résultats, notre démarche remplit plusieurs fonctions essentielles pour vous propulser vers l'avant :
+            </p>
+
+            <ul class="liste-fonctions">
+                <li><strong>Clarifier vos objectifs :</strong> Mettre de l'ordre dans vos priorités, dégager l'essentiel du superflu et transformer une intention encore floue en un plan d'action concret et réalisable.</li>
+                <li><strong>Traverser les transitions avec maîtrise :</strong> Que vous abordiez un changement de carrière, une nouvelle étape familiale ou un tournant personnel, nous vous aidons à bâtir des repères solides.</li>
+                <li><strong>Lever les blocages et les hésitations :</strong> Identifier ce qui freine votre élan, dépasser l'inertie ou le doute et mobiliser pleinement vos propres ressources pour passer à l'action.</li>
+                <li><strong>Maintenir le cap et la motivation :</strong> Bénéficier d'un cadre structurant qui vous responsabilise, soutient votre engagement et assure une progression constante vers vos objectifs.</li>
+            </ul>
+
+            <p>
+                Le coaching de vie ne vous impose pas de recettes toutes faites : il vous offre l'espace de réflexion, l'écoute active et la dynamique nécessaires pour faire émerger vos propres solutions et reprendre pleinement le contrôle de votre trajectoire.
+            </p>
+
+            <div class="encadre-anonymat">
+                <p>
+                    Ici, vous échangez en toute liberté et sans exposer votre identité. Je n'ai besoin de connaître ni votre nom, ni votre numéro de téléphone, ni votre adresse postale : dites-moi simplement comment vous désirez que je vous appelle. Une simple adresse courriel suffit pour vous envoyer nos invitations vidéo et procéder au paiement des séances. Libre à vous d'utiliser une adresse neutre sans votre nom pour demeurer dans l'anonymat le plus total.
+                </p>
+            </div>
+        </main>
 
         <footer>
             &copy; 2026 JC-SolutiO — Tous droits réservés.
