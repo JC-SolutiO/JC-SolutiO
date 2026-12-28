@@ -69,7 +69,7 @@
             box-sizing: border-box;
             border-bottom: 3px solid var(--bleu-principal);
             padding-bottom: 20px;
-            margin-bottom: 25px;
+            margin-bottom: 0;
             text-align: center;
         }
 
@@ -88,8 +88,35 @@
             font-weight: 800;
         }
 
-        header {
+        /* Zone avec la photo de fond sous la ligne du haut */
+        .zone-banniere {
+            position: relative;
+            background-image: url("Image%20Facebook.jpeg");
+            background-size: cover;
+            background-position: center;
+            padding: 25px 30px 35px 30px;
             margin-bottom: 30px;
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+        }
+
+        /* Léger voile pour garder le texte lisible sur la photo */
+        .zone-banniere::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.15);
+            pointer-events: none;
+        }
+
+        .zone-banniere header,
+        .zone-banniere h1 {
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            margin-bottom: 20px;
         }
 
         /* Barre de navigation verticale en cursive */
@@ -105,7 +132,7 @@
             font-family: var(--fonte-texte);
             text-decoration: none;
             color: #000000;
-            background-color: #eef4f8;
+            background-color: rgba(238, 244, 248, 0.90);
             padding: 10px 16px;
             border-radius: 6px;
             font-weight: 600;
@@ -120,17 +147,18 @@
         }
 
         nav .page-courante {
-            background-color: #dce8f2;
+            background-color: rgba(220, 232, 242, 0.95);
             font-weight: 700;
             cursor: default;
         }
 
         h1 {
-            color: var(--bleu-principal);
-            font-size: 2rem;
-            margin-top: 15px;
-            margin-bottom: 20px;
+            color: #ffffff;
+            font-size: 2.2rem;
+            margin-top: 25px;
+            margin-bottom: 10px;
             text-align: center;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
         }
 
         .contenu-accueil {
@@ -155,6 +183,9 @@
             .conteneur {
                 margin: 15px;
                 padding: 25px 20px;
+            }
+            .zone-banniere {
+                padding: 20px 15px 25px 15px;
             }
             h1 {
                 font-size: 1.65rem;
@@ -185,18 +216,20 @@
             <a href="index.html" class="titre-site">JC-<span>SolutiO</span></a>
         </div>
 
-        <header>
-            <nav>
-                <span class="page-courante">Page d'accueil</span>
-                <a href="services.html">Services offerts</a>
-                <a href="frais.html">Mes frais et ma garantie</a>
-                <a href="confidentialite.html">Engagement de confidentialité et exceptions</a>
-                <a href="frais.html#reglement">Règlement des honoraires</a>
-                <a href="rendez-vous.html">Prendre un rendez-vous</a>
-            </nav>
-        </header>
+        <div class="zone-banniere">
+            <header>
+                <nav>
+                    <span class="page-courante">Page d'accueil</span>
+                    <a href="services.html">Services offerts</a>
+                    <a href="frais.html">Mes frais et ma garantie</a>
+                    <a href="confidentialite.html">Engagement de confidentialité et exceptions</a>
+                    <a href="frais.html#reglement">Règlement des honoraires</a>
+                    <a href="rendez-vous.html">Prendre un rendez-vous</a>
+                </nav>
+            </header>
 
-        <h1>Page d'accueil</h1>
+            <h1>Page d'accueil</h1>
+        </div>
 
         <div class="contenu-accueil">
             <!-- Insérez ici le texte de votre page d'accueil -->
